@@ -18,8 +18,8 @@ import TYK from "../public/TYK.jpeg";
 // import LUS from "../public/LUS.jpeg";
 import HJW from "../public/HJW.jpeg";
 import KYS from "../public/KYS.jpeg";
-import KMJ from "../public/KMJ.jpeg";
-import SMS from "../public/SMS.jpeg";
+import KMJ from "../public/KMJ.png";
+import CHM from "../public/CHM.png";
 // import Cand1 from "../public/people-04.jpg";
 import Cand2 from "../public/people-05.jpg";
 import Cand3 from "../public/people-06.png";
@@ -44,7 +44,11 @@ function Person(
           src={src}
           alt={alt}
           placeholder="blur"
-          className="w-[140px] h-[140px] md:w-[180px] md:h-[180px] object-contain rounded-full"
+          className={`w-[140px] h-[140px] md:w-[180px] md:h-[180px] rounded-full ${
+            src === KMJ || src === CHM
+              ? "object-cover object-[center_15%] [clip-path:circle(49%)]"
+              : "object-contain"
+          }`}
         />
         <div className="absolute center-0 bottom-[-15px] text-xs">
           {/* <div className="flex items-center w-fit text-white/80 h-fit p-1.5 px-3 bg-[#25618B]/80 rounded-[22px] gap-[12px]">
@@ -149,11 +153,11 @@ const Members = () => {
                 t,
               )}
               {Person(
-                SMS,
-                "SMS",
+                CHM,
+                "CHM",
                 "undergraduate",
-                t("SMS"),
-                t("SMS_mail"),
+                t("CHM"),
+                t("CHM_mail"),
                 undefined,
                 undefined,
                 t,
